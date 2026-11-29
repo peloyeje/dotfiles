@@ -2,7 +2,6 @@
   "lastChangelogVersion": "1.5.2",
   "theme": "dark",
   "steeringMode": "one-at-a-time",
-  "enableInstallTelemetry": false,
   "defaultThinkingLevel": "xhigh",
   "defaultProvider": "amazon-bedrock-aip",
   "defaultModel": "claude-opus-5-5[1m]",
@@ -88,7 +87,12 @@
   "doubleEscapeAction": "tree",
   "outputPad": 1,
   "editorPaddingX": 1,
-  "showCacheMissNotices": true,
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
   "collapseChangelog": true,
   "quietStartup": false,
   "defaultProjectTrust": "ask",
@@ -116,8 +120,8 @@
   "modelThinkingLevels": {
     "zai/glm-5.3": "max",
     "zai/glm-5.3-flash": "max",
-    "openai-codex/gpt-6-astra": "medium",
-    "openai-codex/gpt-6-sol": "high",
+    "openai-codex/gpt-6.2-astra": "medium",
+    "openai-codex/gpt-6.2-sol": "high",
     "openai-codex/gpt-6-luna": "high",
     "amazon-bedrock-aip/claude-opus-5-5[1m]": "high",
     "amazon-bedrock-aip/claude-sonnet-5[1m]": "xhigh",
