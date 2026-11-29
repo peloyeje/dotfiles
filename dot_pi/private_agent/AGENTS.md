@@ -10,24 +10,14 @@
 - Read the existing code and verify against it before implementing. Never assume.
 - For any non-trivial development or writing task, load the `poteto-mode` skill before you start and follow it.
 - Make small incremental changes that compile and pass tests, and commit each one.
-- Start each new project in its own worktree with `wt switch -c <branch>`.
-- At the start of a session, if `HANDOFF.md` exists at the worktree root, read it, then `TASKS.md` and `PLAN.md`, before anything else. At the end, the user runs the `handoff` skill to rewrite it.
-- Keep the project files at the worktree root, and update them as you go:
-  - `SPEC.md`: the spec.
-  - `PLAN.md`: the plan.
-  - `TASKS.md`: the running task list.
-  - `LOG.md`: an append-only log of actions. Add entries at the end, and never edit or delete one.
+- Load `jep-project` to start, resume, hand off or finish a project. If the worktree has `HANDOFF.md`, read it, then `TASKS.md` and `PLAN.md`, before project work.
 - Never commit `SPEC.md`, `PLAN.md`, `TASKS.md`, `LOG.md` or `HANDOFF.md`. The global Git ignore file excludes them.
 - Stop after 3 failed attempts and reassess.
-- Before delegating any background task or starting any subagent, load and follow the `rex-delegation` skill.
-- End subagent tasks with a final summary (verdict, evidence, checks).
+- Parallelize independent tasks. Before delegating, load `jep-rex`. Prefer lightweight subagents with medium thinking for large read-only code searches; otherwise use Pi in Rex, one session per related group and one tab per task. Give every worker poteto-mode and a non-overlapping scope. Verify its result before integration.
 
 ## Code design
 
-- Pragmatic over dogmatic, boring and obvious over clever. If it needs explaining, it is too complex.
-- One responsibility per function or class. No premature abstractions.
-- Composition (dependency injection) over inheritance, and interfaces over singletons.
-- Explicit data flow over implicit.
+- Keep each function or class focused on one responsibility. Prefer explicit data flow, composition and interfaces over implicit state, inheritance and singletons. Avoid premature abstractions.
 
 ## Python style
 
@@ -44,14 +34,12 @@
 - Commit format: `<type>(<scope>): <subject>` (feat, fix, docs, style, refactor, perf, test, chore, ci), for PR titles too. Example: `feat(deploy): add image digest hashing for change detection`.
 - Use `chore:`, not `refactor:`, for commits that only rename or move files.
 - Before committing, run formatters and linters and self-review. The message explains why. It is the record, so write no summary docs.
-- Every commit compiles and passes the existing tests.
 - Never use `--no-verify`, never add `Co-Authored-By`.
-- PR descriptions contain a `## Summary`, plus ad-hoc sections when the rationale or a complex implementation needs explaining. Never add a test plan, a checklist, or a generated-by footer.
-- Always open a PR as a draft (`gh pr create --draft`). The user marks it ready for review.
+- Open reviews as draft or WIP. Only the user marks them ready. Use `pr` for GitHub pull requests.
 
 ## Writing
 
-- Before drafting or editing any prose, load `technical-writing` and `unslop`. Follow `technical-writing` as you draft or edit, then run an `unslop` pass before you deliver the text.
+- For all prose, load `technical-writing` and `unslop`; draft with the first and edit with the second.
 
 ## Code review
 
@@ -67,14 +55,8 @@
 
 ## Skills
 
-- Install every skill as a pi package in `~/.pi/agent/settings.json`. Edit its chezmoi source (`dot_pi/private_agent/private_settings.json`), run `chezmoi apply`, then `pi update --extensions`. Never copy a skill into `~/.agents/skills` or `~/.pi/agent/skills`, and never use `npx skills`.
-- For an upstream skill, add its repo as a `git:` package with a `skills` filter that lists only the folders in use, for example `"skills": ["skills/frontend-design"]`. If pi cannot load it (no `skills/` folder and no `pi` key in `package.json`), copy it into `jep-skills` with its licence.
-- If a required skill is missing from the prompt, read its `SKILL.md` from the installed Pi package.
-- In a skill, point to a bundled file with a path relative to the skill directory, and to another skill by its name. Never hard-code an install path.
+- Use `jep-skill-maintenance` when authoring or installing user-managed skills. If a required skill is hidden, read its installed `SKILL.md` directly.
 
 ## Shell and files
 
-- Single-file edits use `edit`/`write`. Bulk edits use `gsed` (macOS ships BSD sed) or `perl -i -pe`. Use Python only for programmatic transforms.
-- Scope `find` to a directory, never `find /`.
-- Bash loops of CLI API calls (for example `databricks api`): write JSON payloads to a file with `printf`, not inline `python3 -c`, and run a small batch in the foreground first.
-- Long batch jobs on a shared AWS profile: SSO tokens expire mid-run, so make each item resumable and record which items succeeded.
+- Use `edit`/`write` for single files, `gsed` or `perl -i -pe` for bulk edits, and Python for programmatic transforms. Scope `find` to a directory, never `/`.
