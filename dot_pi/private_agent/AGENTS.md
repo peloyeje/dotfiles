@@ -19,8 +19,10 @@
   - `LOG.md`: an append-only log of actions. Add entries at the end, and never edit or delete one.
 - Never commit `SPEC.md`, `PLAN.md`, `TASKS.md`, `LOG.md` or `HANDOFF.md`. The global Git ignore file excludes them.
 - Stop after 3 failed attempts and reassess.
-- Before delegating any background task or starting any subagent, load and follow the `rex-delegation` skill.
-- End subagent tasks with a final summary (verdict, evidence, checks).
+- Before delegating any background task or starting any subagent, load and follow the `jep-rex` skill.
+- Parallelize independent tasks whenever possible. For large read-only code searches or exploration across many areas, prefer subagents with lightweight models and medium thinking. For all other delegated work, use Pi in Rex. Group related tasks in one named Rex session, one tab per worker.
+- Apply poteto-mode to every worker. Start its prompt with the resolved poteto-mode worker.md instruction. Give it one goal, owned files or search area, exclusions, existing findings, a deliverable and a stop condition. Do not repeat work assigned to a worker. Sequence tasks that depend on the same changes.
+- End each assignment with a verdict, evidence and checks. Verify the result before integrating it.
 
 ## Code design
 
