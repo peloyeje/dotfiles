@@ -40,6 +40,7 @@
 ## Writing
 
 - For all prose, load `technical-writing` and `unslop`; draft with the first and edit with the second.
+- Make every reference to a pull request, a Gerrit change, a Jira ticket or a CI run a clickable link, in chat and in files, for example `[nb#700](https://lbc.ghe.com/leboncoin/databricks-notebooks/pull/700)`.
 
 ## Code review
 
