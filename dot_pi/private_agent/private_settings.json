@@ -79,7 +79,8 @@
         "skills/okf-open-knowledge-format"
       ]
     },
-    "git:ssh://lbc@lbc.ghe.com/leboncoin/claude-code-plugins"
+    "git:ssh://lbc@lbc.ghe.com/leboncoin/claude-code-plugins",
+    "npm:@datadog/pi-plugin"
   ],
   "compaction": {
     "enabled": true
