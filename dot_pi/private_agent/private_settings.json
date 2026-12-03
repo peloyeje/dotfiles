@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "theme": "dark",
   "steeringMode": "one-at-a-time",
   "defaultThinkingLevel": "xhigh",
@@ -103,6 +103,7 @@
     "enabled": false
   },
   "enabledModels": [
+    "amazon-bedrock-aip/claude-fable-5-2[1m]",
     "amazon-bedrock-aip/claude-opus-5-5[1m]",
     "amazon-bedrock-aip/claude-opus-4-8[1m]",
     "amazon-bedrock-aip/claude-sonnet-5-5[1m]",
@@ -111,9 +112,11 @@
     "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6-luna",
     "openrouter/openrouter/auto",
+    "databricks-admin/system.ai.gemini-4-neon",
     "openrouter/z-ai/glm-5.3",
     "openrouter/z-ai/glm-5.3-flash",
-    "openrouter/deepseek/deepseek-v4.1-flash-1017"
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/google/gemini-4-neon"
   ],
   "hideThinkingBlock": true,
   "cacheWarming": "idle",
